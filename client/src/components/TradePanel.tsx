@@ -37,7 +37,7 @@ export default function TradePanel({ g, me, onClose, run }: Props) {
   return (
     <div className="trade">
       <b>New trade</b>
-      <label>
+      <label className="field">
         With
         <select value={to} onChange={(e) => { setTo(e.target.value); setGet([]); }}>
           {others.map((p) => (
@@ -47,7 +47,7 @@ export default function TradePanel({ g, me, onClose, run }: Props) {
       </label>
       <div className="trade-cols">
         <div>
-          <p className="muted">You give</p>
+          <h3>You give</h3>
           {tradable(me).map((s) => (
             <label key={s.id} className="check">
               <input type="checkbox" checked={give.includes(s.id)} onChange={() => toggle(give, setGive, s.id)} />
@@ -57,7 +57,7 @@ export default function TradePanel({ g, me, onClose, run }: Props) {
           <input type="number" min={0} step={10} value={giveMoney} onChange={(e) => setGiveMoney(Math.max(0, Math.floor(+e.target.value || 0)))} />
         </div>
         <div>
-          <p className="muted">You get</p>
+          <h3>You get</h3>
           {tradable(to).map((s) => (
             <label key={s.id} className="check">
               <input type="checkbox" checked={get.includes(s.id)} onChange={() => toggle(get, setGet, s.id)} />
@@ -67,8 +67,8 @@ export default function TradePanel({ g, me, onClose, run }: Props) {
           <input type="number" min={0} step={10} value={getMoney} onChange={(e) => setGetMoney(Math.max(0, Math.floor(+e.target.value || 0)))} />
         </div>
       </div>
-      <button className="primary" onClick={send}>Send offer</button>
-      <button className="link" onClick={onClose}>Cancel</button>
+      <button className="btn btn-primary" onClick={send}>Send offer</button>
+      <button className="link-btn" onClick={onClose}>Cancel</button>
     </div>
   );
 }

@@ -30,15 +30,18 @@ export interface Square {
   tax?: number;
 }
 
+/** Short labels for small screens, by square id. */
+export const SHORT_NAMES = ["GO", "AGR", "COM", "JAI", "TAX", "RAIL", "KOC", "CHN", "GOA", "JAIL", "BHO", "PWR", "IND", "LKO", "BUS", "PUN", "COM", "AMD", "REST", "CHD", "CHN", "HYD", "KOL", "AIR", "CHE", "WTR", "BLR", "TO JAIL", "NAG", "SUR", "SHIP", "VIZ", "DEL", "TAX", "GGN", "MUM"];
+
 export const GROUP_COLORS: Record<Group, string> = {
   brown: '#8B5A2B',
-  lightblue: '#7EC8E3',
-  pink: '#E75480',
-  orange: '#F28C28',
+  lightblue: '#5BB8DE',
+  pink: '#D9468F',
+  orange: '#E8772E',
   red: '#D7263D',
-  yellow: '#F4D35E',
-  green: '#2E9E5B',
-  darkblue: '#1F3A93',
+  yellow: '#E9B824',
+  green: '#2F9E62',
+  darkblue: '#2B3FA0',
 };
 
 const city = (id: number, name: string, group: Group, price: number, houseCost: number): Square => ({
@@ -147,4 +150,5 @@ export const COMMUNITY: Card[] = [
   { text: 'Sold shares, collect ₹50', effect: { type: 'money', amount: 50 } },
 ];
 
-export const TOKEN_COLORS = ['#e6194b', '#3cb44b', '#4363d8', '#f58231', '#911eb4', '#42d4f4'];
+export const TOKEN_COLORS = ['#E5484D', '#2F9E62', '#3E63DD', '#E8772E', '#8E4EC6', '#0894B3'];
+export const TOKEN_NAMES = ['Red', 'Green', 'Blue', 'Orange', 'Purple', 'Teal'];
