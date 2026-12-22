@@ -34,14 +34,14 @@ export interface Square {
 export const SHORT_NAMES = ["GO", "AGR", "COM", "JAI", "TAX", "RAIL", "KOC", "CHN", "GOA", "JAIL", "BHO", "PWR", "IND", "LKO", "BUS", "PUN", "COM", "AMD", "REST", "CHD", "CHN", "HYD", "KOL", "AIR", "CHE", "WTR", "BLR", "TO JAIL", "NAG", "SUR", "SHIP", "VIZ", "DEL", "TAX", "GGN", "MUM"];
 
 export const GROUP_COLORS: Record<Group, string> = {
-  brown: '#8B5A2B',
-  lightblue: '#5BB8DE',
-  pink: '#D9468F',
-  orange: '#E8772E',
-  red: '#D7263D',
-  yellow: '#E9B824',
-  green: '#2F9E62',
-  darkblue: '#2B3FA0',
+  brown: '#9A5B2E',
+  lightblue: '#46B9F0',
+  pink: '#F0509B',
+  orange: '#FF8A1F',
+  red: '#E5322D',
+  yellow: '#FFD21F',
+  green: '#22B26B',
+  darkblue: '#2B36B8',
 };
 
 const city = (id: number, name: string, group: Group, price: number, houseCost: number): Square => ({
@@ -150,5 +150,8 @@ export const COMMUNITY: Card[] = [
   { text: 'Sold shares, collect ₹50', effect: { type: 'money', amount: 50 } },
 ];
 
-export const TOKEN_COLORS = ['#E5484D', '#2F9E62', '#3E63DD', '#E8772E', '#8E4EC6', '#0894B3'];
-export const TOKEN_NAMES = ['Red', 'Green', 'Blue', 'Orange', 'Purple', 'Teal'];
+/** Each player piece is a colour and a shape, so it can be told apart without relying on colour alone. */
+export const TOKEN_COLORS = ['#FF5B3A', '#12B5B0', '#8B4DF0', '#FFB020', '#3CC25A', '#FF6FB5'];
+export const TOKEN_NAMES = ['Disc', 'Block', 'Gem', 'Peak', 'Hex', 'Star'];
+/** Index of a piece's shape (0-5) from its colour. */
+export const tokenShape = (color: string) => Math.max(0, TOKEN_COLORS.indexOf(color));
