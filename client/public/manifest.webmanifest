@@ -1,0 +1,13 @@
+{
+  "name": "New Business",
+  "short_name": "New Business",
+  "description": "A 3D multiplayer board game for 2 to 6 players.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFE9DC",
+  "theme_color": "#0F7F78",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

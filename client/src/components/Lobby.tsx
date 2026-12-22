@@ -2,7 +2,7 @@ import { MAX_PLAYERS, MIN_PLAYERS, TOKEN_COLORS, TOKEN_NAMES } from '../../../sh
 import type { PublicRoom } from '../../../shared/protocol';
 import { Icon } from '../icons';
 import { api } from '../socket';
-import { Avatar, Logo } from './ui';
+import { Logo, PieceIcon } from './ui';
 
 interface Props {
   room: PublicRoom;
@@ -29,9 +29,9 @@ export default function Lobby({ room, me, onLeave, notify }: Props) {
 
   return (
     <div className="page">
-      <header className="page-head" style={{ maxWidth: 1100 }}>
-        <Logo />
-        <button className="link-btn" onClick={onLeave}>Leave room</button>
+      <header className="page-head narrow">
+        <Logo height={48} />
+        <button className="link" onClick={onLeave}>Leave room</button>
       </header>
       <main className="lobby-main">
         <section className="code-panel">
@@ -41,7 +41,7 @@ export default function Lobby({ room, me, onLeave, notify }: Props) {
               <div key={i}>{c}</div>
             ))}
           </div>
-          <button className="btn btn-gold" onClick={copy}>
+          <button className="btn btn-accent" onClick={copy}>
             <Icon name="copy" /> Copy invite link
           </button>
           <p>Friends open the link or type this code on the home screen. The game locks once it starts.</p>
@@ -57,11 +57,11 @@ export default function Lobby({ room, me, onLeave, notify }: Props) {
           <ul className="seat-list">
             {room.seats.map((s) => (
               <li key={s.id} className={`seat ${s.connected ? '' : 'offline'}`}>
-                <Avatar name={s.name} color={s.color} />
+                <PieceIcon color={s.color} size={36} label={s.name} />
                 <span className="seat-name">{s.name}</span>
-                {s.id === room.hostId && <span className="badge badge-host">HOST</span>}
-                {s.id === me && <span className="badge badge-you">YOU</span>}
-                {!s.connected && <span className="badge badge-off">OFFLINE</span>}
+                {s.id === room.hostId && <span className="badge badge-host">Host</span>}
+                {s.id === me && <span className="badge badge-you">You</span>}
+                {!s.connected && <span className="badge badge-off">Offline</span>}
                 {isHost && s.id !== me ? (
                   <button className="icon-btn" aria-label={`Remove ${s.name}`} onClick={() => run(api.kick(s.id))}>
                     <Icon name="x" />
@@ -78,21 +78,23 @@ export default function Lobby({ room, me, onLeave, notify }: Props) {
               </li>
             ))}
           </ul>
-          <div className="field" role="group" aria-label="Your token colour">
-            Your token colour
-            <div className="swatches">
+          <div className="field" role="group" aria-label="Your piece">
+            Your piece
+            <div className="piece-picker">
               {TOKEN_COLORS.map((c, i) => {
                 const taken = room.seats.some((s) => s.color === c && s.id !== me);
                 return (
                   <button
                     key={c}
-                    className={`swatch ${mine?.color === c ? 'on' : ''}`}
-                    style={{ background: c }}
+                    className={`piece-opt ${mine?.color === c ? 'on' : ''}`}
                     disabled={taken}
                     aria-label={`${TOKEN_NAMES[i]}${taken ? ' (taken)' : ''}`}
                     aria-pressed={mine?.color === c}
                     onClick={() => run(api.color(c))}
-                  />
+                  >
+                    <PieceIcon color={taken ? '#C9B3AB' : c} shape={i} size={30} />
+                    <span>{taken ? 'Taken' : TOKEN_NAMES[i]}</span>
+                  </button>
                 );
               })}
             </div>

@@ -1,6 +1,6 @@
 import type { Square } from '../../shared/board';
 
-const P: Record<string, string[]> = {
+export const ICON_PATHS: Record<string, string[]> = {
   start: ['M5 12h14', 'M13 6l6 6-6 6'],
   train: ['M8 3h8a3 3 0 0 1 3 3v9a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3V6a3 3 0 0 1 3-3z', 'M5 11h14', 'M9 15h.01', 'M15 15h.01', 'M8 21l2-3', 'M16 21l-2-3'],
   bus: ['M6 3h12a2 2 0 0 1 2 2v12H4V5a2 2 0 0 1 2-2z', 'M4 11h16', 'M8 15h.01', 'M16 15h.01', 'M6 17v3', 'M18 17v3'],
@@ -24,10 +24,17 @@ const P: Record<string, string[]> = {
   trophy: ['M8 21h8', 'M12 17v4', 'M7 4h10v5a5 5 0 0 1-10 0z', 'M17 5h3v2a3 3 0 0 1-3 3', 'M7 5H4v2a3 3 0 0 0 3 3'],
   users: ['M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2', 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M22 21v-2a4 4 0 0 0-3-3.9', 'M16 3.1a4 4 0 0 1 0 7.8'],
   home: ['M3 21h18', 'M5 21V8l7-5 7 5v13', 'M9 21v-6h6v6'],
+  cube: ['M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z', 'M3.3 7 12 12l8.7-5', 'M12 22V12'],
+  grid: ['M3 3h18v18H3z', 'M3 9h18', 'M3 15h18', 'M9 3v18', 'M15 3v18'],
+  sound: ['M11 5 6 9H2v6h4l5 4z', 'M15.5 8.5a5 5 0 0 1 0 7', 'M18.5 5.5a9 9 0 0 1 0 13'],
+  mute: ['M11 5 6 9H2v6h4l5 4z', 'M22 9l-6 6', 'M16 9l6 6'],
+  list: ['M8 6h13', 'M8 12h13', 'M8 18h13', 'M3 6h.01', 'M3 12h.01', 'M3 18h.01'],
+  plus: ['M12 5v14', 'M5 12h14'],
+  minus: ['M5 12h14'],
   wallet: ['M20 12V8H6a2 2 0 0 1 0-4h12v4', 'M4 6v12a2 2 0 0 0 2 2h14v-4', 'M18 12a2 2 0 0 0 0 4h4v-4z'],
 };
 
-export type IconName = keyof typeof P;
+export type IconName = keyof typeof ICON_PATHS;
 
 export function Icon({ name, size = 18, color = 'currentColor', label }: { name: IconName; size?: number; color?: string; label?: string }) {
   return (
@@ -45,7 +52,7 @@ export function Icon({ name, size = 18, color = 'currentColor', label }: { name:
       aria-hidden={label ? undefined : true}
       style={{ flex: 'none' }}
     >
-      {P[name].map((d, i) => (
+      {ICON_PATHS[name].map((d, i) => (
         <path key={i} d={d} />
       ))}
     </svg>
